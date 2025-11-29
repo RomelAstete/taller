@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Uso del Teclado</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+</head><body class="bg-dark text-light p-4">
+<a href="../index.html" class="btn btn-outline-light mb-3">← Volver</a>
+<div class="container">
+  <h1 class="text-primary">Uso del Teclado</h1>
+  <p class="text-muted">Escribe la frase que aparece. Se medirá precisión y tiempo.</p>
+  <div class="card bg-black p-3 mb-3">
+    <div id="phrase" class="h5">La computadora es una herramienta importante para el aprendizaje.</div>
+    <textarea id="input" class="form-control mt-2" rows="3" placeholder="Escribe exactamente la frase..."></textarea>
+    <div class="mt-3">
+      <button id="check" class="btn btn-success">Verificar</button>
+      <button id="complete" class="btn btn-secondary">Marcar completado</button>
+    </div>
+    <p id="feedback" class="mt-2"></p>
+  </div>
+</div>
+
+<script>
+const phrase = document.getElementById('phrase').innerText;
+document.getElementById('check').addEventListener('click', ()=>{
+  const val = document.getElementById('input').value.trim();
+  const fb = document.getElementById('feedback');
+  if(val === phrase){
+    fb.innerHTML = '<span class="text-success fw-bold">Perfecto — coincidencia exacta.</span>';
+  } else {
+    // calculate simple accuracy
+    const a = val.split(' '), b=phrase.split(' ');
+    let correct=0; for(let i=0;i<Math.min(a.length,b.length);i++) if(a[i]===b[i]) correct++;
+    const acc = Math.round((correct/b.length)*100);
+    fb.innerHTML = '<span class="text-warning">Precisión: '+acc+'%</span>';
+  }
+});
+document.getElementById('complete').addEventListener('click', ()=>{
+  window.addPoints('teclado');
+  alert('Módulo marcado como completado. ¡Has ganado puntos!');
+});
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Partes de la Computadora</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+</head><body class="bg-dark text-light p-4">
+<a href="../index.html" class="btn btn-outline-light mb-3">← Volver</a>
+<div class="container">
+  <h1 class="text-primary">Partes de la Computadora</h1>
+  <p class="text-muted">A continuación identifica las partes y su función. Haz clic en cada tarjeta para ver más.</p>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card bg-black p-2 parte" data-name="Monitor">
+        <img src="../img/monitor.png" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Monitor</h5>
+          <p class="card-text small">Muestra la información y el contenido visual.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-black p-2 parte" data-name="CPU">
+        <img src="../img/cpu.png" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title text-primary">CPU</h5>
+          <p class="card-text small">Procesa instrucciones y datos.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-black p-2 parte" data-name="Teclado">
+        <img src="../img/teclado.png" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title text-primary">Teclado</h5>
+          <p class="card-text small">Entrada para escribir y comandos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="desc" class="alert alert-dark mt-4">Haz clic en una parte para ver la descripción detallada.</div>
+
+  <div class="mt-4">
+    <button id="completeBtn" class="btn btn-success">Marcar módulo como completado</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.parte').forEach(card=>{
+  card.addEventListener('click', ()=> {
+    const name = card.dataset.name;
+    const desc = {
+      Monitor:'El monitor muestra la información gráfica y es la interfaz visual.',
+      CPU:'La CPU ejecuta procesos y controla las instrucciones del sistema.',
+      Teclado:'El teclado permite introducir texto y usar atajos.'
+    }[name] || 'Descripción no disponible.';
+    document.getElementById('desc').innerText = name + ': ' + desc;
+  });
+});
+document.getElementById('completeBtn').addEventListener('click', ()=>{
+  window.addPoints('partes');
+  alert('Módulo marcado como completado. ¡Has ganado puntos!');
+});
+</script>
+</body></html>

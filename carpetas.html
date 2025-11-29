@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Carpetas y Archivos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../css/style.css" rel="stylesheet">
+<style>
+.file{padding:10px 12px;border-radius:8px;background:#071127;color:#9fbffb;margin:8px 0;cursor:grab;}
+.folder{padding:14px;border-radius:8px;background:#0b1b2b;border:2px dashed rgba(255,255,255,0.03);min-height:120px;}
+</style>
+</head><body class="bg-dark text-light p-4">
+<a href="../index.html" class="btn btn-outline-light mb-3">← Volver</a>
+<div class="container">
+  <h1 class="text-primary">Carpetas y Archivos</h1>
+  <p class="text-muted">Arrastra los archivos a la carpeta correcta.</p>
+  <div class="row">
+    <div class="col-md-4">
+      <div id="files">
+        <div class="file" draggable="true" data-type="doc">documento.docx</div>
+        <div class="file" draggable="true" data-type="img">imagen.png</div>
+        <div class="file" draggable="true" data-type="pdf">archivo.pdf</div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="folder" data-accept="doc">Documentos</div>
+        </div>
+        <div class="col-md-6">
+          <div class="folder" data-accept="img">Imágenes</div>
+        </div>
+      </div>
+      <div class="mt-3">
+        <button id="reset" class="btn btn-sm btn-outline-light">Reiniciar</button>
+        <button id="complete" class="btn btn-sm btn-secondary">Marcar completado</button>
+      </div>
+    </div>
+  </div>
+  <div id="status" class="mt-3"></div>
+</div>
+
+<script>
+let dragged=null;
+document.querySelectorAll('.file').forEach(f=>{
+  f.addEventListener('dragstart', ()=>{ dragged=f; });
+});
+document.querySelectorAll('.folder').forEach(folder=>{
+  folder.addEventListener('dragover', e=>e.preventDefault());
+  folder.addEventListener('drop', ()=>{
+    if(!dragged) return;
+    const type = dragged.dataset.type;
+    if(folder.dataset.accept==='img' && type==='img' || folder.dataset.accept==='doc' && type==='doc'){
+      folder.appendChild(dragged);
+      document.getElementById('status').innerText = 'Archivo movido correctamente.';
+    } else {
+      document.getElementById('status').innerText = 'Tipo incorrecto. Intenta otra carpeta.';
+    }
+    dragged=null;
+  });
+});
+document.getElementById('reset').addEventListener('click', ()=> location.reload());
+document.getElementById('complete').addEventListener('click', ()=>{
+  window.addPoints('carpetas');
+  alert('Módulo marcado como completado. ¡Has ganado puntos!');
+});
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+
+:root{
+  --bg:#0b1221; --card:#0f1724; --muted:#9aa7c7; --primary:#58a6ff; --accent:#22c55e;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:#e6eef8; font-family: 'Segoe UI', Roboto, Arial; margin:0;}
+a{text-decoration:none;}
+.navbar-brand{color:var(--primary)!important;}
+.card{border-radius:12px; border:1px solid rgba(255,255,255,0.03);}
+.card img{height:180px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px;}
+.module-link{display:block;}
+.progress-bar{transition:width .5s;}
+#badges .badge{margin-right:6px;}
+/* light mode */
+.light-mode{ --bg:#f8fafc; --card:#ffffff; color:#0b1221;}
+.light-mode .card{border:1px solid rgba(11,18,33,0.06);}
+.light-mode .navbar{background:#fff;}
+.btn-outline-light{border-color:rgba(255,255,255,0.12);}
+.card .card-body h5{color:var(--primary);}
